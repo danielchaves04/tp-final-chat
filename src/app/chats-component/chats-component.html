@@ -1,0 +1,114 @@
+<div class="main-container">
+    <div class="left-container">
+
+        <!--header -->
+        <div class="header">
+            <div class="user-img">
+                <li (click)="irInicio()"><img class="dp" src="https://www.cariverplate.com.ar/favicon.ico" alt=""> </li>
+            </div>
+            <div class="nav-icons">
+                <li><i class="fa-solid fa-users"></i></li>
+                <li><i class="fa-solid fa-message">
+                    </i></li>
+                <li><i class="fa-solid fa-ellipsis-vertical"></i></li>
+            </div>
+        </div>
+
+
+        <!--notification -->
+        <div class="notif-box">
+            <i class="fa-solid fa-bell-slash"></i>
+            <div class="notif-text">
+                <p>Recibir alertas de nuevos mensajes</p>
+                <a href="#">Activar las alertas del escritorio ›</a>
+            </div>
+            <i class="fa-solid fa-xmark"></i>
+        </div>
+
+        <!--search-container -->
+        <div class="search-container">
+            <div class="input">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" (click)="filterBy(filterValue)" placeholder="Buscar o iniciar un nuevo chat"
+                    #filterValue>
+            </div>
+            <i class="fa-sharp fa-solid fa-bars-filter"></i>
+        </div>
+
+        <!--chats -->
+        <div class="chat-list">
+            @for(chat of chatService.chats(); track chat.id){
+            <div class="chat-box" (click)="open(chat.id)">
+                <div class="img-box">
+                    <img class="img-cover"
+                        src="https://lh5.googleusercontent.com/-7ssjf_mDE1Q/AAAAAAAAAAI/AAAAAAAAASo/tioYx2oklWEHoo5nAEyCT-KeLxYqE5PuQCLcDEAE/s100-c-k-no-mo/photo.jpg"
+                        alt="">
+                </div>
+                <div class="chat-details">
+                    <div class="text-head">
+                        <h4>{{chat.nombre}}</h4>
+                        <p class="time unread">{{chat.fecha_enviado | date:'H:mm' }}</p>
+                    </div>
+                    <div class="text-message">
+                        <p>{{chat.ultimoMensaje}}</p>
+                        <b>{{chat.mensajes.length}}</b>
+                    </div>
+                </div>
+            </div>
+            }
+            @empty{
+            <li>No hay chats todavía.</li>
+            }
+
+        </div>
+    </div>
+
+    <div class="right-container">
+        <!--header -->
+        <div class="header">
+            <div class="img-text">
+                <div class="user-img">
+                    <i class="fa fa-male fa-2x" aria-hidden="true"></i>
+                </div>
+                <h4>Curso de Desarrollo con Angular<br><span>Alumno: Daniel Chaves</span></h4>
+            </div>
+            <div class="nav-icons">
+                <li><i class="fa-solid fa-magnifying-glass"></i></li>
+                <li><i class="fa-solid fa-ellipsis-vertical"></i></li>
+            </div>
+        </div>
+
+        <!--chat-container -->
+
+        <div class="chat-container-main">
+            <div class="message-box my-message">
+                <p>Buenas tardes profesor.<br> Le envio mi trabajo práctico.<br><span>07:43</span></p>
+            </div>
+            <div class="message-box my-message">
+                <p><i class="fa-solid fa-paperclip fa-3x"></i><br><span>07:45</span></p>
+            </div>
+            <div class="message-box friend-message">
+                <p>Interfaces utilizadas:<br><span>07:45</span></p>
+            </div>
+            <div class="message-box my-message">
+                <p>interfaces\chats.ts<br>interfaces\mensaje.ts<br><span>07:45</span></p>
+            </div>
+            <div class="message-box my-message">
+                <p>😐😐😐<br><span>07:46</span></p>
+            </div>
+            <div class="message-box friend-message">
+                <p>Servicios utilizados:<br><span>07:46</span></p>
+            </div>
+            <div class="message-box my-message">
+                <p>servicios\chats.ts<br><span>07:48</span></p>
+            </div>
+            <div class="message-box friend-message">
+                <p>Componentes utilizados:<br><span>07:46</span></p>
+            </div>
+            <div class="message-box my-message">
+                <p>app\chat-detail-component<br>app\chat-component<br>app\new-chat-component<br><span>07:48</span></p>
+            </div>
+        </div>
+
+
+    </div>
